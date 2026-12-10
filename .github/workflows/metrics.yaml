@@ -1,0 +1,75 @@
+# Collects hardening metrics from each design branch's GDS run onto the 'metrics' branch,
+# so the experiment report can be built from them.
+name: metrics
+
+on:
+  workflow_run:
+    workflows: [gds]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download GDS logs
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: GDS_logs
+          path: logs
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Extract metrics
+        env:
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import glob, json, os
+          m = {}
+          f = glob.glob("logs/runs/wokwi/final/metrics.json")
+          if f:
+              m = json.load(open(f[0]))
+          keep = {k: v for k, v in m.items() if any(s in k for s in (
+              "design__instance__count", "design__instance__area", "design__instance__utilization",
+              "timing__setup__ws", "timing__hold__ws", "timing__setup_vio__count", "timing__hold_vio__count",
+              "route__wirelength", "route__drc_errors", "design__max_slew_violation__count",
+              "design__max_cap_violation__count", "design__max_fanout_violation__count",
+              "design__core__area", "design__die__area", "antenna__violating"))}
+          cells = {}
+          for rpt in glob.glob("logs/runs/wokwi/*-yosys-synthesis/reports/stat*.rpt") + glob.glob("logs/runs/wokwi/*-yosys-synthesis/reports/stat.json"):
+              cells[os.path.basename(rpt)] = open(rpt).read()[-6000:]
+          out = dict(branch=os.environ["BRANCH"], sha=os.environ["SHA"], run_id=os.environ["RUN_ID"],
+                     conclusion=os.environ["CONCLUSION"], metrics=keep, synth_stat=cells)
+          json.dump(out, open(f"out/{os.environ['BRANCH']}.json", "w"), indent=1)
+          PY
+
+      - name: Push to the metrics branch
+        env:
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf m
+            if git clone -q --depth 1 --branch metrics "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" m; then :; else
+              mkdir m && cd m && git init -q -b metrics && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && cd ..
+            fi
+            cp out/*.json m/
+            cd m && git add -A && git commit -qm "metrics: $BRANCH" && git push -q origin metrics && exit 0
+            cd ..
+            sleep $((RANDOM % 10 + 5))
+          done
+          exit 1
