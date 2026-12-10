@@ -1,0 +1,51 @@
+# Tiny Tapeout project information
+project:
+  title:        "Raster Bars"
+  author:       "Matt Venn"
+  discord:      ""
+  description:  "Copper-style red, green and blue bars bouncing through each other"
+  language:     "Verilog"
+  clock_hz:     25175000
+
+  # Micro tile: 86.40 x 68.04 um on ihp-sg13cmos5l, only ui_in, uo_out, clk and rst_n
+  tiles: "micro"
+
+  top_module:  "tt_um_mattvenn_vga_bars"
+
+  source_files:
+    - "project.v"
+    - "hvsync_generator.v"
+
+pinout:
+  # Inputs
+  ui[0]: "Freeze"
+  ui[1]: "Speed x4"
+  ui[2]: "Vertical bars"
+  ui[3]: "Hollow bars"
+  ui[4]: "Palette bit 0"
+  ui[5]: "Palette bit 1"
+  ui[6]: ""
+  ui[7]: ""
+
+  # Outputs (TinyVGA PMOD)
+  uo[0]: "R1"
+  uo[1]: "G1"
+  uo[2]: "B1"
+  uo[3]: "VSync"
+  uo[4]: "R0"
+  uo[5]: "G0"
+  uo[6]: "B0"
+  uo[7]: "HSync"
+
+  # Bidirectional pins (micro tiles have none)
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
