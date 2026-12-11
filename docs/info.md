@@ -1,9 +1,8 @@
 ## How it works
 
-Munching Squares was discovered on the MIT PDP-1 in 1962. Every pixel compares a bitwise function of its
-coordinates against a frame counter; as the threshold rises, squares appear to 'munch' their way across the
-screen in a self-similar pattern. The mode switches change the bitwise operator, giving four different families of fractal-ish
-growth patterns.
+Munching Squares was discovered on the MIT PDP-1 in 1962. Every pixel compares the XOR of its (8-pixel)
+coordinates against a frame counter; as the threshold rises, squares appear to 'munch' their way across the screen in
+a self-similar pattern, then the counter wraps and it starts again. One switch swaps XOR for AND, another inverts the test.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -17,11 +16,11 @@ the inputs change it while it runs:
 | Input | Effect |
 |---|---|
 | `ui_in[0]` | Freeze |
-| `ui_in[1]` | Speed x4 |
-| `ui_in[2]` | Operator bit 0 (XOR / AND / OR / ADD) |
-| `ui_in[3]` | Operator bit 1 |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[1]` | — |
+| `ui_in[2]` | AND instead of XOR |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
 | `ui_in[7]` | Invert threshold |
 

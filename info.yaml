@@ -19,11 +19,11 @@ project:
 pinout:
   # Inputs
   ui[0]: "Freeze"
-  ui[1]: "Speed x4"
-  ui[2]: "Operator bit 0 (XOR / AND / OR / ADD)"
-  ui[3]: "Operator bit 1"
-  ui[4]: "Palette bit 0"
-  ui[5]: "Palette bit 1"
+  ui[1]: ""
+  ui[2]: "AND instead of XOR"
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
   ui[6]: ""
   ui[7]: "Invert threshold"
 
