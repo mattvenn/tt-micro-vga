@@ -1,10 +1,9 @@
 ## How it works
 
-A linear feedback shift register makes cheap pseudo-random bits: 16 flip-flops and a few XORs.
-Clocked once per pixel it fills the screen with noise. Because its period (65535) and the frame (420000 clocks)
-are unrelated, free-running noise moves like TV snow. The mode switches reseed it at every frame (frozen noise),
-at every line (where you can see that the 'random' sequence is just shifted between lines), or only step it during visible
-pixels. Hidden structure in randomness, laid bare.
+A linear feedback shift register makes cheap pseudo-random bits: here 10 flip-flops and one XOR, clocked once per
+pixel. It looks like noise, but its period is only 1023 pixels while a line is 800, so every line is the line above
+shifted by 223 pixels: the 'randomness' shows up as diagonal structure. Free running, the pattern drifts because
+420000 clocks per frame is not a multiple of 1023. One switch reseeds every frame to freeze it.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -19,12 +18,12 @@ the inputs change it while it runs:
 |---|---|
 | `ui_in[0]` | Pause the LFSR |
 | `ui_in[1]` | — |
-| `ui_in[2]` | Reseed bit 0 (free / frame / line / visible-only) |
-| `ui_in[3]` | Reseed bit 1 |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[2]` | Reseed every frame |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
-| `ui_in[7]` | Sparse (stars) |
+| `ui_in[7]` | Sparse |
 
 Try it in your browser: [VGA Playground](https://vga-playground.com/?repo=mattvenn/tt-micro-vga&ref=d11-lfsr)
 
