@@ -21,37 +21,24 @@ module tt_um_mattvenn_vga_sierpinski (
   );
 
   // Frame counter: ticks once per frame, at the start of the bottom border.
-  // ui_in[0] freezes it, ui_in[1] runs it 4x faster.
-  reg [6:0] t;
+  // ui_in[0] freezes it.
+  reg [4:0] t;
   wire frame_tick = (pix_y == 10'd480) && (pix_x == 10'd0);
-  always @(posedge clk) begin
+  always @(posedge clk or negedge rst_n) begin
     if (!rst_n) t <= 0;
-    else if (frame_tick && !ui_in[0]) t <= t + (ui_in[1] ? 7'd4 : 7'd1);
+    else if (frame_tick && !ui_in[0]) t <= t + 5'd1;
   end
 
 
-  wire [7:0] u = pix_x[8:1] + {t, 1'b0};
-  wire [7:0] v = ui_in[2] ? pix_y[8:1] + {t, 1'b0} : pix_y[8:1];
-  wire [7:0] m = u & v;
-  wire [7:0] uv = u ^ v;
-  wire on = ui_in[3] ? ((m & 8'hAA) == 0) : (m == 0);
-  wire [2:0] hue = t[6:4] + u[7:5];
-  wire [5:0] rgb = on ? {hue[2], 1'b1, hue[1], 1'b1, hue[0], 1'b1} : (ui_in[7] ? {2'd0, uv[7:6], 2'd0} : 6'd0);
+  wire [6:0] u = pix_x[8:2] + {2'b0, t};
+  wire [6:0] v = pix_y[8:2];
+  wire on = ((u & v) == 0) ^ ui_in[7];
+  wire [5:0] rgb = on ? {t[4:3] | 2'b01, u[6:5], v[6:5]} : 6'd0;
 
-  // Palette (ui_in[5:4]): 0 = as designed, 1 = grey from green, 2 = rotate channels, 3 = invert
-  reg [5:0] pal;
-  always @(*) begin
-    case (ui_in[5:4])
-      2'd0: pal = rgb;
-      2'd1: pal = {{rgb[3:2], rgb[3:2], rgb[3:2]}};
-      2'd2: pal = {{rgb[3:0], rgb[5:4]}};
-      default: pal = ~rgb;
-    endcase
-  end
-  wire [5:0] out = video_active ? pal : 6'd0;
+  wire [5:0] out = video_active ? rgb : 6'd0;
 
   // TinyVGA PMOD: {hsync, B0, G0, R0, vsync, B1, G1, R1}, rgb = {R[1:0], G[1:0], B[1:0]}
   assign uo_out = {hsync, out[0], out[2], out[4], vsync, out[1], out[3], out[5]};
 
-  wire _unused = &{ui_in, pix_x, pix_y, t, uv, 1'b0};
+  wire _unused = &{ui_in, pix_x, pix_y, t, 1'b0};
 endmodule
