@@ -51,8 +51,20 @@ jobs:
           cells = {}
           for rpt in glob.glob("logs/runs/wokwi/*-yosys-synthesis/reports/stat*.rpt") + glob.glob("logs/runs/wokwi/*-yosys-synthesis/reports/stat.json"):
               cells[os.path.basename(rpt)] = open(rpt).read()[-6000:]
+          steps = sorted(d for d in glob.glob("logs/runs/wokwi/*-*") if os.path.isdir(d))
+          diag = {"last_steps": [os.path.basename(d) for d in steps[-4:]], "errors": []}
+          for d in steps[-3:]:
+              for lf in glob.glob(d + "/*.log"):
+                  try:
+                      lines = open(lf, errors="replace").read().splitlines()
+                  except Exception:
+                      continue
+                  hits = [l for l in lines if "ERROR" in l or "[ERR" in l or "Error" in l or "violat" in l.lower()]
+                  diag["errors"].append({"log": os.path.relpath(lf, "logs"), "hits": hits[-15:], "tail": lines[-12:]})
+          for rpt in glob.glob("logs/runs/wokwi/*-openroad-globalplacement*/*.log")[:1]:
+              diag["gpl_tail"] = open(rpt, errors="replace").read().splitlines()[-20:]
           out = dict(branch=os.environ["BRANCH"], sha=os.environ["SHA"], run_id=os.environ["RUN_ID"],
-                     conclusion=os.environ["CONCLUSION"], metrics=keep, synth_stat=cells)
+                     conclusion=os.environ["CONCLUSION"], metrics=keep, synth_stat=cells, diag=diag)
           json.dump(out, open(f"out/{os.environ['BRANCH']}.json", "w"), indent=1)
           PY
 
