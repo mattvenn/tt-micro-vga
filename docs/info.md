@@ -1,8 +1,8 @@
 ## How it works
 
-The checker colour is one bit of x XOR one bit of y. Choosing which bit sets the square size, so the zoom is
-just a 4-way multiplexer driven by a triangle wave of the frame counter: the board 'breathes' from the centre of the screen.
-A second checker at twice the size is mixed in to give three-tone squares. The mode switches pick the colour pair.
+The checker colour is one bit of x XOR one bit of y, and choosing which bit sets the square size. So the zoom is
+just a 4-way multiplexer driven by a triangle wave of the frame counter, and the board 'breathes' in and out from the
+centre of the screen.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -16,13 +16,13 @@ the inputs change it while it runs:
 | Input | Effect |
 |---|---|
 | `ui_in[0]` | Freeze |
-| `ui_in[1]` | Speed x4 |
-| `ui_in[2]` | Colours bit 0 |
-| `ui_in[3]` | Colours bit 1 |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[1]` | — |
+| `ui_in[2]` | Black and white |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
-| `ui_in[7]` | Single layer |
+| `ui_in[7]` | — |
 
 Try it in your browser: [VGA Playground](https://vga-playground.com/?repo=mattvenn/tt-micro-vga&ref=d08-checker)
 
