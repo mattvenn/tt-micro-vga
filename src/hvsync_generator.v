@@ -3,6 +3,8 @@
 
 /*
 Video sync generator, used to drive a VGA monitor.
+Micro tile version: asynchronous reset, which maps straight onto the reset pin of the
+IHP flip-flops instead of costing a tie cell and a gate per flip-flop.
 Timing from: https://en.wikipedia.org/wiki/Video_Graphics_Array
 To use:
 - Wire the hsync and vsync signals to top level outputs
@@ -37,28 +39,38 @@ module hvsync_generator(clk, reset, hsync, vsync, display_on, hpos, vpos);
   parameter V_SYNC_END      = V_DISPLAY + V_BOTTOM + V_SYNC - 1;
   parameter V_MAX           = V_DISPLAY + V_TOP + V_BOTTOM + V_SYNC - 1;
 
-  wire hmaxxed = (hpos == H_MAX) || reset;	// set when hpos is maximum
-  wire vmaxxed = (vpos == V_MAX) || reset;	// set when vpos is maximum
-  
+  wire hmaxxed = (hpos == H_MAX);	// set when hpos is maximum
+  wire vmaxxed = (vpos == V_MAX);	// set when vpos is maximum
+
   // horizontal position counter
-  always @(posedge clk)
+  always @(posedge clk or posedge reset)
   begin
-    hsync <= ~(hpos>=H_SYNC_START && hpos<=H_SYNC_END);
-    if(hmaxxed)
+    if (reset) begin
+      hsync <= 1'b1;
       hpos <= 0;
-    else
-      hpos <= hpos + 1;
+    end else begin
+      hsync <= ~(hpos>=H_SYNC_START && hpos<=H_SYNC_END);
+      if(hmaxxed)
+        hpos <= 0;
+      else
+        hpos <= hpos + 1;
+    end
   end
 
   // vertical position counter
-  always @(posedge clk)
+  always @(posedge clk or posedge reset)
   begin
-    vsync <= ~(vpos>=V_SYNC_START && vpos<=V_SYNC_END);
-    if(hmaxxed)
-      if (vmaxxed)
-        vpos <= 0;
-      else
-        vpos <= vpos + 1;
+    if (reset) begin
+      vsync <= 1'b1;
+      vpos <= 0;
+    end else begin
+      vsync <= ~(vpos>=V_SYNC_START && vpos<=V_SYNC_END);
+      if(hmaxxed)
+        if (vmaxxed)
+          vpos <= 0;
+        else
+          vpos <= vpos + 1;
+    end
   end
   
   // display_on is set when beam is in "safe" visible frame

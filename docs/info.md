@@ -1,9 +1,8 @@
 ## How it works
 
-Plasma effects add up a few sine waves of x, y and time. A sine table is too big for a micro tile, so this
-uses triangle waves: a triangle wave is just a counter whose lower bits are inverted when its top bit is set.
-Two waves, one moving with x and one with y in the opposite direction, are combined; the mode switches choose sum,
-XOR, or either wave alone.
+Plasma effects mix a few sine waves of x, y and time. A sine table is too big, so this uses triangle waves: a
+counter whose low bits are inverted when its top bit is set. One wave moves with x, the other with y in the opposite
+direction, and they are combined with XOR (or AND), which is much cheaper than adding them.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -17,11 +16,11 @@ the inputs change it while it runs:
 | Input | Effect |
 |---|---|
 | `ui_in[0]` | Freeze |
-| `ui_in[1]` | Speed x4 |
-| `ui_in[2]` | Combine bit 0 (sum / XOR / x wave / y wave) |
-| `ui_in[3]` | Combine bit 1 |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[1]` | — |
+| `ui_in[2]` | AND instead of XOR |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
 | `ui_in[7]` | — |
 
