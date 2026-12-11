@@ -1,0 +1,117 @@
+{
+ "branch": "d20-switch",
+ "sha": "6d42798aeb0a3dcca0240e3ccb4edafbf2affa52",
+ "run_id": "48677964290",
+ "conclusion": "failure",
+ "metrics": {},
+ "synth_stat": {
+  "stat.rpt": "135. Printing statistics.\n\n=== tt_um_mattvenn_vga_switch ===\n\n        +----------Local Count, excluding submodules.\n        |        +-Local Area, excluding submodules.\n        |        | \n      211        - wires\n      225        - wire bits\n       26        - public wires\n       40        - public wire bits\n        4        - ports\n       18        - port bits\n      215 3.24E+03 cells\n        7   88.906   sg13cmos5l_a21o_1\n       11   99.792   sg13cmos5l_a21oi_1\n       11  159.667   sg13cmos5l_a221oi_1\n        1   10.849   sg13cmos5l_a22oi_1\n        7   63.504   sg13cmos5l_and2_1\n        2   25.402   sg13cmos5l_and3_1\n        4   58.061   sg13cmos5l_and4_1\n        1    16.33   sg13cmos5l_and4_2\n        4    29.03   sg13cmos5l_buf_1\n        2    90.72   sg13cmos5l_buf_16\n        1    9.072   sg13cmos5l_buf_2\n        8  116.122   sg13cmos5l_buf_4\n        1   23.587   sg13cmos5l_buf_8\n       22 1.08E+03   sg13cmos5l_dfrbpq_1\n       13   70.762   sg13cmos5l_inv_1\n        4   72.576   sg13cmos5l_mux2_1\n        1   19.958   sg13cmos5l_mux2_2\n       13   94.349   sg13cmos5l_nand2_1\n        7   63.504   sg13cmos5l_nand2b_1\n       13  117.936   sg13cmos5l_nand3_1\n        1   12.701   sg13cmos5l_nand3b_1\n        7   76.205   sg13cmos5l_nand4_1\n       11   79.834   sg13cmos5l_nor2_1\n        1   10.886   sg13cmos5l_nor2_2\n        1    9.072   sg13cmos5l_nor2b_1\n        7   63.504   sg13cmos5l_nor3_1\n        6   65.318   sg13cmos5l_nor4_1\n        1   21.773   sg13cmos5l_nor4_2\n       13  117.936   sg13cmos5l_o21ai_1\n        2   18.144   sg13cmos5l_or2_1\n        4   50.803   sg13cmos5l_or3_1\n        1   14.515   sg13cmos5l_or3_2\n        2    29.03   sg13cmos5l_or4_1\n       21  304.819   sg13cmos5l_xnor2_1\n        4   58.061   sg13cmos5l_xor2_1\n\n   Chip area for module '\\tt_um_mattvenn_vga_switch': 3240.480600\n     of which used for sequential elements: 1077.753600 (33.26%)\n\n",
+  "stat.json": "{\n   \"creator\": \"Yosys 0.71 (git sha1 b4c586fd37d0ec61bb38fc1a85fd6a2fde48fcd1, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)\",\n   \"invocation\": \"stat -json -liberty /home/runner/.ciel/ciel/ihp-sg13/versions/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib -liberty /home/runner/.ciel/ciel/ihp-sg13/versions/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/lib/sg13cmos5l_io_typ_1p2V_3p3V_25C.lib \",\n   \"modules\": {\n      \"\\\\tt_um_mattvenn_vga_switch\": {\n         \"num_wires\":         211,\n         \"num_wire_bits\":     225,\n         \"num_pub_wires\":     26,\n         \"num_pub_wire_bits\": 40,\n         \"num_ports\":         4,\n         \"num_port_bits\":     18,\n         \"num_memories\":      0,\n         \"num_memory_bits\":   0,\n         \"num_processes\":     0,\n         \"num_cells\":         215,\n         \"num_submodules\":       0,\n         \"area\":              3240.480600,\n         \"sequential_area\":    1077.753600,\n         \"num_cells_by_type\": {\n            \"sg13cmos5l_a21o_1\": 7,\n            \"sg13cmos5l_a21oi_1\": 11,\n            \"sg13cmos5l_a221oi_1\": 11,\n            \"sg13cmos5l_a22oi_1\": 1,\n            \"sg13cmos5l_and2_1\": 7,\n            \"sg13cmos5l_and3_1\": 2,\n            \"sg13cmos5l_and4_1\": 4,\n            \"sg13cmos5l_and4_2\": 1,\n            \"sg13cmos5l_buf_1\": 4,\n            \"sg13cmos5l_buf_16\": 2,\n            \"sg13cmos5l_buf_2\": 1,\n            \"sg13cmos5l_buf_4\": 8,\n            \"sg13cmos5l_buf_8\": 1,\n            \"sg13cmos5l_dfrbpq_1\": 22,\n            \"sg13cmos5l_inv_1\": 13,\n            \"sg13cmos5l_mux2_1\": 4,\n            \"sg13cmos5l_mux2_2\": 1,\n            \"sg13cmos5l_nand2_1\": 13,\n            \"sg13cmos5l_nand2b_1\": 7,\n            \"sg13cmos5l_nand3_1\": 13,\n            \"sg13cmos5l_nand3b_1\": 1,\n            \"sg13cmos5l_nand4_1\": 7,\n            \"sg13cmos5l_nor2_1\": 11,\n            \"sg13cmos5l_nor2_2\": 1,\n            \"sg13cmos5l_nor2b_1\": 1,\n            \"sg13cmos5l_nor3_1\": 7,\n            \"sg13cmos5l_nor4_1\": 6,\n            \"sg13cmos5l_nor4_2\": 1,\n            \"sg13cmos5l_o21ai_1\": 13,\n            \"sg13cmos5l_or2_1\": 2,\n            \"sg13cmos5l_or3_1\": 4,\n            \"sg13cmos5l_or3_2\": 1,\n            \"sg13cmos5l_or4_1\": 2,\n            \"sg13cmos5l_xnor2_1\": 21,\n            \"sg13cmos5l_xor2_1\": 4\n         }\n      }\n   },\n      \"design\": {\n         \"num_wires\":         211,\n         \"num_wire_bits\":     225,\n         \"num_pub_wires\":     26,\n         \"num_pub_wire_bits\": 40,\n         \"num_ports\":         4,\n         \"num_port_bits\":     18,\n         \"num_memories\":      0,\n         \"num_memory_bits\":   0,\n         \"num_processes\":     0,\n         \"num_cells\":         215,\n         \"num_submodules\":       0,\n         \"area\":              3240.480600,\n         \"sequential_area\":    1077.753600,\n         \"num_cells_by_type\": {\n            \"sg13cmos5l_a21o_1\": 7,\n            \"sg13cmos5l_a21oi_1\": 11,\n            \"sg13cmos5l_a221oi_1\": 11,\n            \"sg13cmos5l_a22oi_1\": 1,\n            \"sg13cmos5l_and2_1\": 7,\n            \"sg13cmos5l_and3_1\": 2,\n            \"sg13cmos5l_and4_1\": 4,\n            \"sg13cmos5l_and4_2\": 1,\n            \"sg13cmos5l_buf_1\": 4,\n            \"sg13cmos5l_buf_16\": 2,\n            \"sg13cmos5l_buf_2\": 1,\n            \"sg13cmos5l_buf_4\": 8,\n            \"sg13cmos5l_buf_8\": 1,\n            \"sg13cmos5l_dfrbpq_1\": 22,\n            \"sg13cmos5l_inv_1\": 13,\n            \"sg13cmos5l_mux2_1\": 4,\n            \"sg13cmos5l_mux2_2\": 1,\n            \"sg13cmos5l_nand2_1\": 13,\n            \"sg13cmos5l_nand2b_1\": 7,\n            \"sg13cmos5l_nand3_1\": 13,\n            \"sg13cmos5l_nand3b_1\": 1,\n            \"sg13cmos5l_nand4_1\": 7,\n            \"sg13cmos5l_nor2_1\": 11,\n            \"sg13cmos5l_nor2_2\": 1,\n            \"sg13cmos5l_nor2b_1\": 1,\n            \"sg13cmos5l_nor3_1\": 7,\n            \"sg13cmos5l_nor4_1\": 6,\n            \"sg13cmos5l_nor4_2\": 1,\n            \"sg13cmos5l_o21ai_1\": 13,\n            \"sg13cmos5l_or2_1\": 2,\n            \"sg13cmos5l_or3_1\": 4,\n            \"sg13cmos5l_or3_2\": 1,\n            \"sg13cmos5l_or4_1\": 2,\n            \"sg13cmos5l_xnor2_1\": 21,\n            \"sg13cmos5l_xor2_1\": 4\n         }\n      }\n}\n\n"
+ },
+ "diag": {
+  "last_steps": [
+   "34-openroad-detailedplacement",
+   "35-openroad-cts",
+   "36-openroad-stamidpnr-1",
+   "37-openroad-resizertimingpostcts"
+  ],
+  "errors": [
+   {
+    "log": "runs/wokwi/35-openroad-cts/openroad-cts.log",
+    "hits": [
+     "Iteration | Violations |    Cells |    Sites"
+    ],
+    "tail": [
+     "Writing layout to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/35-openroad-cts/tt_um_mattvenn_vga_switch.def'\u2026",
+     "Writing timing constraints to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/35-openroad-cts/tt_um_mattvenn_vga_switch.sdc'\u2026",
+     "%OL_CREATE_REPORT cts.rpt",
+     "Total number of Clock Roots: 1.",
+     "Total number of Buffers Inserted: 5.",
+     "Total number of Clock Subnets: 5.",
+     "Total number of Sinks: 22.",
+     "Cells used:",
+     "  sg13cmos5l_buf_16: 5",
+     "Dummys used:",
+     "  sg13cmos5l_inv_1: 2",
+     "%OL_END_REPORT"
+    ]
+   },
+   {
+    "log": "runs/wokwi/36-openroad-stamidpnr-1/openroad-stamidpnr-1.log",
+    "hits": [
+     " report_check_types -max_slew -max_cap -max_fanout -violators",
+     "max slew violation count 0",
+     "Writing metric design__max_slew_violation__count__corner:nom_typ_1p20V_25C: 0",
+     "max fanout violation count 0",
+     "Writing metric design__max_fanout_violation__count__corner:nom_typ_1p20V_25C: 0",
+     "max cap violation count 0",
+     "Writing metric design__max_cap_violation__count__corner:nom_typ_1p20V_25C: 0",
+     "%OL_CREATE_REPORT violator_list.rpt",
+     "Violator List"
+    ],
+    "tail": [
+     "---------------",
+     "0.158527 0.181901 latency",
+     "        0.023373 skew",
+     "",
+     "",
+     "",
+     "===========================================================================",
+     "report_clock_min_period",
+     "============================================================================",
+     "clk period_min = 1.88 fmax = 532.19",
+     "Writing metric timing__clock__fmax__corner:nom_typ_1p20V_25C__clock:clk: 532.1894057679259",
+     "%OL_END_REPORT"
+    ]
+   },
+   {
+    "log": "runs/wokwi/37-openroad-resizertimingpostcts/openroad-resizertimingpostcts.log",
+    "hits": [
+     "[INFO RSZ-0098] No setup violations found",
+     "[INFO RSZ-0046] Found 22 endpoints with hold violations.",
+     "Iteration | Violations |    Cells |    Sites",
+     "[WARNING DPL-0700] Negotiation phase 1: violations stuck at 20 for 3 consecutive iterations.",
+     "[WARNING DPL-0702] Negotiation phase 2: violations stuck at 6 for 3 consecutive iterations. Using diamond search for 4 remaining illegal cells.",
+     "[WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 4",
+     "[ERROR DPL-0033] detailed placement checks failed during check placement."
+    ],
+    "tail": [
+     " _322_",
+     "[ERROR DPL-0033] detailed placement checks failed during check placement.",
+     "DPL-0033",
+     "    while executing",
+     "\"dpl::check_placement_cmd $verbose $file_name\"",
+     "    (procedure \"check_placement\" line 16)",
+     "    invoked from within",
+     "\"check_placement -verbose\"",
+     "    (file \"/nix/store/c71pi327p8z322294z4kv2bj3pcrdaj2-python3-3.14.10-env/lib/python3.14/site-packages/librelane/scripts/openroad/common/dpl.tcl\" line 24)",
+     "    invoked from within",
+     "\"source $::env(SCRIPTS_DIR)/openroad/common/dpl.tcl\"",
+     "    (file \"/nix/store/c71pi327p8z322294z4kv2bj3pcrdaj2-python3-3.14.10-env/lib/python3.14/site-packages/librelane/scripts/openroad/rsz_timing_postcts.tcl\" line 61)"
+    ]
+   }
+  ],
+  "gpl_tail": [
+   "[INFO GPL-1008]     - For 80% usage of free space: 0.9698",
+   "[INFO GPL-1011] Original area (um^2): 3638.90",
+   "[INFO GPL-1012] Total routability artificial inflation: 144.86 (+3.98%)",
+   "[INFO GPL-1014] Final placement area: 3783.76 (+3.98%)",
+   "[INFO GPL-1018] Final HPWL (um): 3158.61",
+   "Setting global connections for newly added cells\u2026",
+   "[INFO] Setting global connections...",
+   "[INFO ODB-0403] 0 connections made, 0 conflicts skipped.",
+   "Updating metrics\u2026",
+   "Cell type report:                       Count       Area",
+   "  Buffer                                   16     268.53",
+   "  Inverter                                 13      70.76",
+   "  Sequential cell                          22    1077.75",
+   "  Multi-Input combinational cell          164    1823.47",
+   "  Total                                   215    3240.52",
+   "Writing OpenROAD database to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/28-openroad-globalplacement/tt_um_mattvenn_vga_switch.odb'\u2026",
+   "Writing netlist to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/28-openroad-globalplacement/tt_um_mattvenn_vga_switch.nl.v'\u2026",
+   "Writing powered netlist to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/28-openroad-globalplacement/tt_um_mattvenn_vga_switch.pnl.v'\u2026",
+   "Writing layout to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/28-openroad-globalplacement/tt_um_mattvenn_vga_switch.def'\u2026",
+   "Writing timing constraints to '/home/runner/work/tt-micro-vga/tt-micro-vga/runs/wokwi/28-openroad-globalplacement/tt_um_mattvenn_vga_switch.sdc'\u2026"
+  ]
+ }
+}
