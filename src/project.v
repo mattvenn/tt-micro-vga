@@ -23,7 +23,7 @@ module tt_um_mattvenn_vga_flicker (
 
   // one bit that toggles every frame
   reg odd;
-  always @(posedge clk) begin
+  always @(posedge clk or negedge rst_n) begin
     if (!rst_n) odd <= 0;
     else if (pix_y == 10'd480 && pix_x == 10'd0 && !ui_in[0]) odd <= ~odd;
   end
@@ -39,17 +39,7 @@ module tt_um_mattvenn_vga_flicker (
   wire [1:0] qb = cb[3:2] + {1'b0, (cb[1:0] > thr) && (cb[3:2] != 2'd3)};
   wire [5:0] rgb = {qr, qg, qb};
 
-  // Palette (ui_in[5:4]): 0 = as designed, 1 = grey from green, 2 = rotate channels, 3 = invert
-  reg [5:0] pal;
-  always @(*) begin
-    case (ui_in[5:4])
-      2'd0: pal = rgb;
-      2'd1: pal = {{rgb[3:2], rgb[3:2], rgb[3:2]}};
-      2'd2: pal = {{rgb[3:0], rgb[5:4]}};
-      default: pal = ~rgb;
-    endcase
-  end
-  wire [5:0] out = video_active ? pal : 6'd0;
+  wire [5:0] out = video_active ? rgb : 6'd0;
 
   // TinyVGA PMOD: {hsync, B0, G0, R0, vsync, B1, G1, R1}, rgb = {R[1:0], G[1:0], B[1:0]}
   assign uo_out = {hsync, out[0], out[2], out[4], vsync, out[1], out[3], out[5]};
