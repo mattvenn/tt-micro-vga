@@ -1,0 +1,45 @@
+name: gds
+
+on:
+  push:
+  workflow_dispatch:
+
+# A new push to a branch cancels that branch's older run
+concurrency:
+  group: gds-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gds:
+    runs-on: ubuntu-26.04
+    # Micro tile experiment budget: a hardening run must finish in 15 minutes
+    timeout-minutes: 15
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Build GDS
+        uses: TinyTapeout/tt-gds-action@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l # or ihp-sg13g2
+
+  precheck:
+    needs: gds
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Run Tiny Tapeout Precheck
+        uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
+
+  gl_test:
+    needs: gds
+    runs-on: ubuntu-26.04
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: GL test
+        uses: TinyTapeout/tt-gds-action/gl_test@ttihp27a
