@@ -19,13 +19,13 @@ project:
 pinout:
   # Inputs
   ui[0]: "Freeze"
-  ui[1]: "Speed x4"
-  ui[2]: "Square / octagon distance"
-  ui[3]: "No spin"
-  ui[4]: "Palette bit 0"
-  ui[5]: "Palette bit 1"
+  ui[1]: ""
+  ui[2]: "Rings only"
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
   ui[6]: ""
-  ui[7]: "Rings only"
+  ui[7]: ""
 
   # Outputs (TinyVGA PMOD)
   uo[0]: "R1"

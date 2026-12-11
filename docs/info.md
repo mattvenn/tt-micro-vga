@@ -1,9 +1,9 @@
 ## How it works
 
 Demoscene tunnels map each pixel to depth (1/distance) and angle (atan2), both too big for a micro tile. Here
-depth comes from the position of the leading one bit in the distance from the centre, plus the next bit: a cheap
-logarithm, which looks a lot like perspective. The angle is the octant: the signs of dx and dy and which is bigger. The
-checkerboard of depth and octant, both shifted by the frame counter, flies towards you and spins.
+the depth is the position of the leading one bit of the distance from the centre, a cheap logarithm that looks a lot like
+perspective, and the angle is the octant (the signs of dx and dy and which is bigger). Their checkerboard, with the depth
+shifted by the frame counter, flies towards you.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -17,13 +17,13 @@ the inputs change it while it runs:
 | Input | Effect |
 |---|---|
 | `ui_in[0]` | Freeze |
-| `ui_in[1]` | Speed x4 |
-| `ui_in[2]` | Square / octagon distance |
-| `ui_in[3]` | No spin |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[1]` | — |
+| `ui_in[2]` | Rings only |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
-| `ui_in[7]` | Rings only |
+| `ui_in[7]` | — |
 
 Try it in your browser: [VGA Playground](https://vga-playground.com/?repo=mattvenn/tt-micro-vga&ref=d13-tunnel)
 
