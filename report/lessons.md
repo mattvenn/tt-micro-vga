@@ -7,7 +7,7 @@
 |---|---:|---:|---|
 | Micro tile die (86.40 x 68.04 µm) | 5,879 die | | |
 | `d00-cal`: sync generator + colour grid, async reset, area synthesis | 1,885 | 55% | pass |
-| Largest designs that passed (`d10-moire`, `d12-stars`, `d18-rule30`) | 2,850 – 3,050 | 81 – 82% | pass |
+| Largest designs that passed (`d10-moire`, `d12-stars`, `d14-bounce`, `d18-rule30`) | 2,850 – 3,050 | 81 – 85% | pass |
 | `d20-switch` attempt 1 (sync reset, delay synthesis, big clock buffers) | 3,240 | ~92% after hold fixing | **fail**: hold buffers could not be legalised (DPL-0033) |
 | First versions of most designs | 4,000 – 7,900 | | **fail**: did not fit at all |
 
@@ -52,12 +52,16 @@ with 20+ ns of setup slack and no slew, cap or fanout violations.
   branches now set `timeout-minutes: 15`, plus a per-branch concurrency group so a new push cancels the old run.
 - **Local hardening** could not run in this environment: LibreLane's PDK download (`ciel`) is redirected to a host the
   sandbox does not allow. Instead, a local Yosys generic-gate estimate, calibrated against two real GitHub runs
-  (≈ 49 µm² per flip-flop, ≈ 5 µm² per NAND2-equivalent), predicted synthesised area to within ~5%, which was enough
+  (≈ 49 µm² per flip-flop, ≈ 5 µm² per NAND2-equivalent), predicted synthesised area to within 6% for every design (within 3% for most), which was enough
   to decide what to push.
 - **Pages:** the template's `viewer` job deploys GitHub Pages, which only works on the default branch; it was removed from
   the design branches so their GDS status reflects hardening only.
 - **VGA Playground:** micro tile designs (no `uio`, no `ena`) load and run unchanged with `?repo=…&ref=<branch>`; the
-  playground already detects designs without `uio` (no audio).
+  playground already detects designs without `uio` (no audio). All 21 branches were loaded from GitHub into a local
+  build of the playground (vga-playground.com itself was not reachable from the build sandbox): every one compiled
+  and ran with no error, at 39-58 FPS.
+
+<img src="report/playground-d13-tunnel.png" width="700">
 
 ### 5. Ideas not tried
 
