@@ -33,16 +33,17 @@ module tt_um_mattvenn_vga_checker (
   wire [9:0] ax = pix_x - 10'd320;
   wire [9:0] ay = pix_y - 10'd240;
   wire [3:0] tw = t[4] ? ~t[3:0] : t[3:0];
-  reg c;
+  reg c, c2;
   always @(*) begin
     case (tw[3:2])
-      2'd0: c = ax[3] ^ ay[3];
-      2'd1: c = ax[4] ^ ay[4];
-      2'd2: c = ax[5] ^ ay[5];
-      default: c = ax[6] ^ ay[6];
+      2'd0: begin c = ax[3] ^ ay[3]; c2 = ax[4] ^ ay[4]; end
+      2'd1: begin c = ax[4] ^ ay[4]; c2 = ax[5] ^ ay[5]; end
+      2'd2: begin c = ax[5] ^ ay[5]; c2 = ax[6] ^ ay[6]; end
+      default: begin c = ax[6] ^ ay[6]; c2 = ax[7] ^ ay[7]; end
     endcase
   end
-  wire [5:0] rgb = c ? (ui_in[2] ? 6'b111111 : 6'b110001) : (ui_in[2] ? 6'b000000 : 6'b000111);
+  wire l2 = c2 & ~ui_in[7];
+  wire [5:0] rgb = ui_in[2] ? {6{c}} : {c, c ^ l2, 1'b0, l2, ~c, 1'b1};
 
   wire [5:0] out = video_active ? rgb : 6'd0;
 

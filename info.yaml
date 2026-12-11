@@ -25,7 +25,7 @@ pinout:
   ui[4]: ""
   ui[5]: ""
   ui[6]: ""
-  ui[7]: ""
+  ui[7]: "Single layer"
 
   # Outputs (TinyVGA PMOD)
   uo[0]: "R1"
