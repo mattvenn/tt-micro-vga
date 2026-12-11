@@ -1,9 +1,8 @@
 ## How it works
 
 Raster bars were the signature effect of the Amiga and C64 'copper', which changed a colour register on every
-scanline. Here each colour channel has its own bar whose position is a triangle wave of the frame counter, at a
-different phase and speed, so the bars bounce and mix where they overlap. The mode switches turn the bars vertical
-and make them hollow.
+scanline. Here the line number plus the frame counter picks a bar; within each bar the brightness follows a triangle
+wave, so the bars are shaded like tubes, and their colours cycle as they scroll. One switch turns them vertical.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -17,13 +16,13 @@ the inputs change it while it runs:
 | Input | Effect |
 |---|---|
 | `ui_in[0]` | Freeze |
-| `ui_in[1]` | Speed x4 |
+| `ui_in[1]` | — |
 | `ui_in[2]` | Vertical bars |
-| `ui_in[3]` | Hollow bars |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
-| `ui_in[7]` | — |
+| `ui_in[7]` | White bars |
 
 Try it in your browser: [VGA Playground](https://vga-playground.com/?repo=mattvenn/tt-micro-vga&ref=d05-bars)
 
