@@ -19,13 +19,13 @@ project:
 pinout:
   # Inputs
   ui[0]: "Freeze"
-  ui[1]: "Speed x4"
-  ui[2]: "Big box"
-  ui[3]: "Hollow"
-  ui[4]: "Palette bit 0"
-  ui[5]: "Palette bit 1"
+  ui[1]: ""
+  ui[2]: "Invert logo"
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
   ui[6]: ""
-  ui[7]: "Trails (no background)"
+  ui[7]: ""
 
   # Outputs (TinyVGA PMOD)
   uo[0]: "R1"

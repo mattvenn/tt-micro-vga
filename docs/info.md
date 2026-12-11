@@ -1,9 +1,9 @@
 ## How it works
 
-Unlike the other effects this one needs real state: an x and y position, two direction bits and a colour,
-about 20 flip-flops, which is a lot for a micro tile. The position moves in 4-pixel steps once per frame and reverses at the
-edges; each bounce changes the colour. Inside the box an XOR pattern of the box-relative coordinates stands in for a logo.
-Will it hit the corner?
+The screensaver classic. A bouncing box normally needs an x position, a y position and two direction flip-flops,
+too much for a micro tile. Here there is only the frame counter: x is a triangle wave of the counter, y a triangle
+wave at twice the rate. Triangle waves bounce, and the bit that flips at each turnaround also sets the box colour, so it
+changes colour on every bounce for free. And it does hit the corner, every 128 frames.
 
 All of this fits in a Tiny Tapeout **micro tile** (86.40 x 68.04 µm on IHP sg13cmos5l), running at the
 real 25.175 MHz VGA pixel clock. There is no frame buffer: every pixel is computed as the beam passes.
@@ -17,13 +17,13 @@ the inputs change it while it runs:
 | Input | Effect |
 |---|---|
 | `ui_in[0]` | Freeze |
-| `ui_in[1]` | Speed x4 |
-| `ui_in[2]` | Big box |
-| `ui_in[3]` | Hollow |
-| `ui_in[4]` | Palette bit 0 |
-| `ui_in[5]` | Palette bit 1 |
+| `ui_in[1]` | — |
+| `ui_in[2]` | Invert logo |
+| `ui_in[3]` | — |
+| `ui_in[4]` | — |
+| `ui_in[5]` | — |
 | `ui_in[6]` | — |
-| `ui_in[7]` | Trails (no background) |
+| `ui_in[7]` | — |
 
 Try it in your browser: [VGA Playground](https://vga-playground.com/?repo=mattvenn/tt-micro-vga&ref=d14-bounce)
 
