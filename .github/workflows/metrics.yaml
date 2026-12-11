@@ -12,7 +12,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: metrics
+  group: metrics-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: false
 
 jobs:
