@@ -1,0 +1,51 @@
+# Tiny Tapeout project information
+project:
+  title:        "Switchboard"
+  author:       "Matt Venn"
+  discord:      ""
+  description:  "No animation and no state beyond the sync generator: the 8 switches are the picture. The smallest design in the set"
+  language:     "Verilog"
+  clock_hz:     25175000
+
+  # Micro tile: 86.40 x 68.04 um on ihp-sg13cmos5l, only ui_in, uo_out, clk and rst_n
+  tiles: "micro"
+
+  top_module:  "tt_um_mattvenn_vga_switch"
+
+  source_files:
+    - "project.v"
+    - "hvsync_generator.v"
+
+pinout:
+  # Inputs
+  ui[0]: "Mask bit 0"
+  ui[1]: "Mask bit 1"
+  ui[2]: "Mask bit 2"
+  ui[3]: "Mask bit 3"
+  ui[4]: "Mask bit 4"
+  ui[5]: "Mask bit 5"
+  ui[6]: "Operator bit 0"
+  ui[7]: "Operator bit 1"
+
+  # Outputs (TinyVGA PMOD)
+  uo[0]: "R1"
+  uo[1]: "G1"
+  uo[2]: "B1"
+  uo[3]: "VSync"
+  uo[4]: "R0"
+  uo[5]: "G0"
+  uo[6]: "B0"
+  uo[7]: "HSync"
+
+  # Bidirectional pins (micro tiles have none)
+  uio[0]: ""
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
